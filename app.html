@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penalty Shootout Game</title>
+
+    <style>
+        body {
+            background-color: #002E5D;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .game {
+            background-color: white;
+            color: #002E5D;
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .field {
+            background-color: #278442;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .goal {
+            border: 6px solid white;
+            border-bottom: none;
+            height: 130px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 55px;
+            background-color: #216b36;
+        }
+
+        .ball {
+            font-size: 45px;
+            margin-top: 30px;
+        }
+
+        button {
+            background-color: #002E5D;
+            color: white;
+            padding: 14px 22px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0057B8;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        #result {
+            font-size: 22px;
+            font-weight: bold;
+            min-height: 55px;
+        }
+
+        a {
+            color: white;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Penalty Shootout Challenge</h1>
+    <p>Can you beat the goalkeeper?</p>
+
+    <div class="game">
+
+        <h2>Score: <span id="score">0</span></h2>
+        <p>Shots: <span id="shots">0</span> / 5</p>
+
+        <div class="field">
+            <div class="goal" id="keeper">🧤</div>
+            <div class="ball">⚽</div>
+        </div>
+
+        <p>Choose where you want to shoot!</p>
+
+        <button class="shoot" onclick="shoot('Left')">Left</button>
+        <button class="shoot" onclick="shoot('Center')">Center</button>
+        <button class="shoot" onclick="shoot('Right')">Right</button>
+
+        <p id="result">Ready to play?</p>
+
+        <button onclick="resetGame()">Play Again</button>
+
+    </div>
+
+    <a href="scratch.html">Back to Soccer Page</a>
+    <a href="index.html">Professional Resume</a>
+
+    <script>
+        let score = 0;
+        let shots = 0;
+
+        function shoot(direction) {
+            if (shots >= 5) return;
+
+            const directions = ["Left", "Center", "Right"];
+            const goalkeeper = directions[Math.floor(Math.random() * 3)];
+
+            shots++;
+
+            const keeper = document.getElementById("keeper");
+
+            if (goalkeeper === "Left") {
+                keeper.style.justifyContent = "flex-start";
+            } else if (goalkeeper === "Right") {
+                keeper.style.justifyContent = "flex-end";
+            } else {
+                keeper.style.justifyContent = "center";
+            }
+
+            let message;
+
+            if (direction === goalkeeper) {
+                message = "Saved! The goalkeeper guessed correctly.";
+            } else {
+                score++;
+                message = "GOAL! Great shot!";
+            }
+
+            document.getElementById("score").textContent = score;
+            document.getElementById("shots").textContent = shots;
+
+            if (shots === 5) {
+                message += " Final score: " + score + "/5!";
+
+                document.querySelectorAll(".shoot").forEach(button => {
+                    button.disabled = true;
+                });
+            }
+
+            document.getElementById("result").textContent = message;
+        }
+
+        function resetGame() {
+            score = 0;
+            shots = 0;
+
+            document.getElementById("score").textContent = 0;
+            document.getElementById("shots").textContent = 0;
+            document.getElementById("result").textContent = "Ready to play?";
+            document.getElementById("keeper").style.justifyContent = "center";
+
+            document.querySelectorAll(".shoot").forEach(button => {
+                button.disabled = false;
+            });
+        }
+    </script>
+
+</body>
+</html>
