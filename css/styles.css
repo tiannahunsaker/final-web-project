@@ -10984,4 +10984,20 @@ a {
 
 a:hover {
     color: #0057B8;
+}section.resume-section {
+    min-height: auto;
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+}
+
+.resume-section h2 {
+    margin-bottom: 1.5rem !important;
+}
+
+.resume-section h3 {
+    margin-bottom: 0.5rem !important;
+}
+
+.resume-section .mb-5 {
+    margin-bottom: 1.5rem !important;
 }
